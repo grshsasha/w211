@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <title>W211 Savings Club — Копілка на Mercedes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#"><span class="brand-mark">W</span><span>W211 <i>SAVINGS CLUB</i></span></a>
+    <div class="top-actions"><span class="live-dot">ТВІЙ ПРОЄКТ</span><button class="icon-btn" id="exportBtn" title="Експортувати резервну копію" aria-label="Експортувати">↧</button><button class="icon-btn" id="importBtn" title="Імпортувати резервну копію" aria-label="Імпортувати">↥</button><input id="importFile" type="file" accept="application/json" hidden></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">PERSONAL SAVINGS PROJECT <span>·</span> 2026/27</p>
+        <h1>Твій наступний<br><em>Mercedes-Benz.</em></h1>
+        <p class="hero-sub">Не просто накопичення. План, який наближає тебе до W211 щомісяця.</p>
+        <div class="hero-tags"><span>BLACK EDITION</span><span>100 КРОКІВ</span><span>ОДНА ЦІЛЬ</span></div>
+      </div>
+      <div class="hero-car" role="img" aria-label="Чорний Mercedes-Benz W211">
+        <div class="car-glow"></div>
+        <div class="car-caption">E-CLASS <b>W211</b></div>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="panel main-progress">
+        <div class="section-head"><div><p class="eyebrow">ГОЛОВНА ЦІЛЬ</p><h2>Фонд на Mercedes</h2></div><span class="status"><span></span> У ПРОЦЕСІ</span></div>
+        <div class="money-line"><strong id="savedValue">0 ₴</strong><span id="percentValue">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-labels"><span>Накопичено</span><b>140 000 ₴</b></div>
+        <div class="stats-row">
+          <div><span>Залишилось</span><b id="remainingValue">140 000 ₴</b></div>
+          <div><span>Закрито клітинок</span><b id="cellsValue">0 / 100</b></div>
+          <div><span>Темп на місяць</span><b>12 000 ₴</b></div>
+        </div>
+        <div class="manual-deposit">
+          <div class="deposit-copy"><b>Додав гроші в копілку?</b><span>Внеси фактичну суму — сайт збереже її автоматично.</span></div>
+          <div class="deposit-controls"><input id="depositAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Сума, грн" aria-label="Сума внеску в гривнях"><button class="btn btn-gold" id="addDepositBtn">＋ Додати</button></div>
+          <div class="deposit-history" id="depositHistory" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="panel deal-card">
+        <p class="eyebrow">ТВОЯ УГОДА</p>
+        <div class="deal-row"><span>Продаж BMW E46</span><b>2 500 $</b></div>
+        <div class="deal-row"><span>Ціна Mercedes W211</span><b>5 500 $</b></div>
+        <div class="deal-divider"></div>
+        <span class="deal-label">РІЗНИЦЯ, ЯКУ ПОТРІБНО ЗІБРАТИ</span>
+        <strong class="deal-difference">3 000 <small>$</small></strong>
+        <p class="deal-note">Ціль копілки — 140 000 грн. Сума орієнтовна: курс валют може змінюватися.</p>
+      </article>
+    </section>
+
+    <section class="panel challenge-panel">
+      <div class="section-head challenge-head"><div><p class="eyebrow">ТВІЙ МАРШРУТ</p><h2>100 кроків до W211</h2><p class="muted">Відмічай клітинку лише після того, як реально відклав гроші.</p></div>
+        <div class="challenge-actions"><button class="btn btn-ghost" id="filterBtn">Показати вільні</button><button class="btn btn-gold" id="randomBtn">Обрати суму за мене ↗</button></div>
+      </div>
+      <div class="legend"><span><i class="legend-free"></i> Вільна клітинка</span><span><i class="legend-done"></i> Внесок зроблено</span><span id="freeCount">100 доступно</span></div>
+      <div class="cells-grid" id="cellsGrid" aria-label="100 клітинок накопичення"></div>
+      <div class="grid-foot"><span>Суми від 1 000 до 1 800 грн</span><span>Усі 100 клітинок = 140 000 грн</span></div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel levels-panel">
+        <div class="section-head"><div><p class="eyebrow">ПРОКАЧУЙ ПРОГРЕС</p><h2>Рівні та досягнення</h2></div><span class="level-pill" id="levelPill">LEVEL 1</span></div>
+        <div id="levelsList" class="levels-list"></div>
+        <div class="achievement-title">НАГОРОДИ</div>
+        <div id="achievements" class="achievements"></div>
+      </article>
+      <article class="panel monthly-panel">
+        <p class="eyebrow">ФІНАНСОВИЙ ПЛАН</p><h2>Твій темп</h2>
+        <div class="monthly-big"><strong>12 000 ₴</strong><span>/ місяць</span></div>
+        <p class="muted">За такого темпу ціль у 140 000 грн буде досягнута приблизно за 12 місяців.</p>
+        <div class="month-list" id="monthList"></div>
+        <div class="tip"><b>Порада</b><p>Оскільки зарплата приходить 7-го та 20-го числа, можеш планувати по 6 000 грн з кожної виплати. Якщо місяць складний — не поспішай, головне не залазити в борги заради копілки.</p></div>
+      </article>
+    </section>
+
+    <section class="bottom-bar">
+      <div><span class="eyebrow">НАСТУПНИЙ КРОК</span><b id="nextMilestone">Перші 10 000 грн</b><span class="muted" id="nextMilestoneHint">Почни з будь-якої клітинки</span></div>
+      <button class="btn btn-ghost danger" id="resetBtn">Скинути прогрес</button>
+    </section>
+    <footer>W211 SAVINGS CLUB <span>·</span> Зроблено для твоєї цілі. Дані зберігаються у цьому браузері.</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modal" hidden><div class="modal panel"><button class="modal-close" id="modalClose" aria-label="Закрити">×</button><p class="eyebrow">ПІДТВЕРДЖЕННЯ ВНЕСКУ</p><h2 id="modalTitle">Відмітити внесок?</h2><p class="muted" id="modalText"></p><div class="modal-actions"><button class="btn btn-ghost" id="cancelModal">Скасувати</button><button class="btn btn-gold" id="confirmModal">Так, я відклав</button></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
